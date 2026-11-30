@@ -39,9 +39,9 @@ You need a Calven workspace ([14-day trial, no card](https://app.calven.ai/sign-
 <details>
 <summary><b>Claude</b> (claude.ai, desktop)</summary>
 
-**Customize → Connectors → Add custom connector**, paste the URL (name it `Calven` if asked), **Add**, then **Connect** and sign in to Calven. If the dialog asks how Claude identifies itself, choose **Use Claude's published identity**; automatic (dynamic) registration does not work with Calven. In a chat, turn Calven on under **+ → Connectors**.
+Open **Plugins** in the sidebar, select **Add → Add custom connector**, paste the URL (name it `Calven` if asked), **Continue** if shown, **Add**, then **Connect** and sign in to Calven. If the dialog asks how Claude identifies itself, choose **Use Claude's published identity**; automatic (dynamic) registration does not work with Calven. In a chat, turn Calven on under **+ → Plugins**.
 
-On Team and Enterprise plans, an Owner adds the connector once: **Organization settings → Connectors → Add → Custom → Web**, paste the URL, **Add**. Each member then opens **Customize → Connectors**, finds Calven with the **Custom** label, and clicks **Connect**.
+On Team and Enterprise plans, an Owner adds the connector once: **Organization settings**, the connectors page in the **Plugins** group, then **Add → Custom → Web**, paste the URL, **Add**. Each member then opens **Plugins**, finds Calven, and clicks **Connect**.
 
 </details>
 
