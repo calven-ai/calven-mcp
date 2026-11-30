@@ -2,7 +2,7 @@
 
 Notable changes to the Calven MCP server's public contract, the registry descriptor and the Agent Plugin.
 
-## [1.2.0] - Unreleased
+## [1.2.0] - 2026-11-30
 
 - The plugin installs in Claude Code from this repository (`claude plugin marketplace add calven-ai/calven-mcp`, then `claude plugin install calven@calven`) and ships a Cursor manifest. Both reuse the same skills and `.mcp.json`.
 - Two new skills: `deal-prep` (a one-page call brief) and `claim-check` (fact-check a draft against the approved product brief and competitor evidence).
