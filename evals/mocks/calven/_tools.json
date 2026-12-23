@@ -134,6 +134,14 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 500
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "published",
+       "draft"
+      ],
+      "description": "draft: the unpublished draft waiting for review, only to change or decide it."
      }
     },
     "required": [
@@ -661,6 +669,238 @@
     "title": "Get task",
     "readOnlyHint": true,
     "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "search",
+   "title": "Search",
+   "description": "Keyword search across the record kinds and every published document at once: where a name or a term is mentioned.\nUse when: you have a word or a name and do not know which kind or document holds it. Send one or two keywords.\nDo NOT use when: you have a question or a sentence (it is not semantic), or you already know the kind (list_records with `q` or `filter`).\nReturns: groups[] of { kind, total, items[] of { id, name, matched_in, snippet }, has_more, next_call }, then searched[], not_searchable[] and restricted[].\nExample: search({ query: \"Northwind pricing\" })",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 200,
+      "description": "1 to 4 keywords. Every word must be found in the same record or document section."
+     },
+     "kinds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     },
+     "product": {
+      "type": "string",
+      "minLength": 1
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "annotations": {
+    "title": "Search",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "find_customer_proof",
+   "title": "Find customer proof",
+   "description": "Customer testimonials cleared for one channel right now, best first, each with the credit line the customer agreed to.\nUse when: you need customer proof for a deck, an email, the website, a social post, a press release, an ad or an award submission, optionally for one persona, industry, company size or product.\nDo NOT use when: you are researching what customers say in general (not for public use): list_records({ kind: \"quotes\" }) reads every quote.\nReturns: proof [{ id, quote, credited_as, attribution_level, channels, consent_expires_on, highlight, source, url }], total, next_cursor.\nExample: find_customer_proof({ channel: \"website\", persona: \"VP of Marketing\" })",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string",
+      "enum": [
+       "internal",
+       "sales",
+       "website",
+       "social",
+       "press",
+       "paid_ads",
+       "analyst_awards",
+       "case_studies"
+      ],
+      "description": "Where the proof will be used."
+     },
+     "persona": {
+      "type": "string"
+     },
+     "industry": {
+      "type": "string"
+     },
+     "company_size": {
+      "type": "string",
+      "enum": [
+       "Enterprise",
+       "Mid-market",
+       "SMB"
+      ]
+     },
+     "product": {
+      "type": "string"
+     },
+     "query": {
+      "type": "string",
+      "description": "Words the quote must contain."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 25
+     }
+    },
+    "required": [
+     "channel"
+    ]
+   },
+   "annotations": {
+    "title": "Find customer proof",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "list_my_inbox",
+   "title": "My inbox",
+   "description": "The user's Calven inbox (My Tasks): agent work waiting for THEIR decision. Kinds: `rows` (records an agent proposed), `task` (a run with drafts or questions), `step` (setup).\nUse when: the user asks what is waiting for them or wants their Calven tasks reviewed or cleared.\nDo NOT use when: polling a task you started (get_task).\nReturns: { items[] of { id, kind, title, agent, priority, reason, count, url, actions[], needs_app }, has_more, next_offset, total }, highest priority first. An action is { label, tool, arguments }. The actions of a `task` item read its drafts. An item with `needs_app` is finished in Calven at `url`. Empty means nothing is waiting.\nExample: list_my_inbox({})",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "kinds": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "rows",
+        "task",
+        "step"
+       ]
+      },
+      "minItems": 1
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 25
+     },
+     "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 300
+     }
+    }
+   },
+   "annotations": {
+    "title": "My inbox",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "resolve_document_draft",
+   "title": "Resolve document draft",
+   "description": "Publishes or discards the draft waiting for review in Calven, like Approve or Discard in the Inbox.\nUse when: the user decided on the draft you read.\nArgs: A section changed in both the draft and the published version answers `conflict` with both texts: ask the user, then call again with `keep`.\nReturns: { outcome: published | discarded, version? }\nExample: resolve_document_draft({ asset_id: \"3f1a2b4c\", draft: \"...\", decision: \"publish\" })",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "asset_id": {
+      "type": "string"
+     },
+     "draft": {
+      "type": "string",
+      "description": "The `draft` token of read_document({ source: \"draft\" }), unchanged."
+     },
+     "decision": {
+      "type": "string",
+      "enum": [
+       "publish",
+       "discard"
+      ]
+     },
+     "keep": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     }
+    },
+    "required": [
+     "asset_id",
+     "draft",
+     "decision"
+    ]
+   },
+   "annotations": {
+    "title": "Resolve document draft",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "update_document_draft",
+   "title": "Update document draft",
+   "description": "Replaces whole sections of the draft waiting for review in Calven, without publishing it.\nUse when: the user wants that draft changed before it is published.\nReturns: { outcome: edited | no_change, draft (the token for the next call), changed_sections }\nExample: update_document_draft({ asset_id: \"3f1a2b4c\", draft: \"...\", sections: [{ heading: \"Pricing\", content: \"...\" }] })",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "asset_id": {
+      "type": "string"
+     },
+     "draft": {
+      "type": "string"
+     },
+     "sections": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "properties": {
+        "heading": {
+         "type": "string"
+        },
+        "content": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "heading",
+        "content"
+       ]
+      }
+     }
+    },
+    "required": [
+     "asset_id",
+     "draft",
+     "sections"
+    ]
+   },
+   "annotations": {
+    "title": "Update document draft",
+    "readOnlyHint": false,
+    "destructiveHint": true,
     "idempotentHint": true,
     "openWorldHint": false
    }

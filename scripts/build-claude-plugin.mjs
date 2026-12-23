@@ -47,9 +47,11 @@ function publicLinks(markdown) {
 const manifest = JSON.parse(await source('.claude-plugin/plugin.json'));
 const mcp = JSON.parse(await source('.mcp.json'));
 // Runtime inputs only. Developer tooling remains outside the directory submission.
-expected.set('.claude-plugin/plugin.json', Buffer.from(`${JSON.stringify({ ...manifest, mcpServers: mcp.mcpServers }, null, 2)}\n`));
+// The directory reads the listing icon only from this path in the bundle; the other clients keep assets/icon.png.
+const BUNDLE_ICON = '.claude-plugin/icon.png';
+expected.set('.claude-plugin/plugin.json', Buffer.from(`${JSON.stringify({ ...manifest, icon: `./${BUNDLE_ICON}`, mcpServers: mcp.mcpServers }, null, 2)}\n`));
 expected.set('LICENSE', await source('LICENSE'));
-expected.set('assets/icon.png', await source('assets/icon.png'));
+expected.set(BUNDLE_ICON, await source('assets/icon.png'));
 
 const readme = (await source('README.md')).toString('utf8');
 // Links to sibling docs become repository-root paths, which publicLinks() turns into GitHub URLs.
@@ -89,7 +91,7 @@ for (const [relative, bytes] of expected) {
   if (relative.split('/').some(part => part === '..' || /[<>:"\\|?*\x00-\x1f]/.test(part) || /[. ]$/.test(part))) {
     throw new Error(`${relative}: unsupported path`);
   }
-  if (relative === 'assets/icon.png') {
+  if (relative === BUNDLE_ICON) {
     if (!bytes.subarray(0, 8).equals(pngSignature)) throw new Error('Plugin icon must be a PNG');
     continue;
   }

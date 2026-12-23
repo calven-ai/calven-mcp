@@ -163,7 +163,7 @@ dump("documents.json", {"items": [
     {"asset_id": "dd-acme1", "kind": "competitor_deep_dive", "name": "Acme Monitor deep dive", "linked_to": "Acme Monitor"},
     {"asset_id": "bc-acme1", "kind": "competitor_battlecard", "name": "Acme Monitor battlecard", "linked_to": "Acme Monitor"},
 ], "truncated": False})
-dump("document.json", {"document": {"asset_id": "dd-acme1", "kind": "competitor_deep_dive", "name": "Acme Monitor deep dive", "content": "# Acme Monitor\n\n## Pricing and packaging\n$12 per monitored table per month. No platform fee.\n\n## Strengths\nNative dbt Cloud integration (since 2026-09-28). Simple per-table pricing.\n\n## Weaknesses\nTable-level lineage only; no column-level lineage. Alerting tuned per warehouse, noisy at scale.\n"}})
+dump("document-dd-acme1.json", {"document": {"asset_id": "dd-acme1", "kind": "competitor_deep_dive", "name": "Acme Monitor deep dive", "content": "# Acme Monitor\n\n## Pricing and packaging\n$12 per monitored table per month. No platform fee.\n\n## Strengths\nNative dbt Cloud integration (since 2026-09-28). Simple per-table pricing.\n\n## Weaknesses\nTable-level lineage only; no column-level lineage. Alerting tuned per warehouse, noisy at scale.\n"}})
 
 WIN_LOSS = {"dashboard": "win_loss", "window": {"timeframe": "lastMonth", "from": "2026-09-01", "to": "2026-09-30"}, "compared_with": {"from": "2026-08-01", "to": "2026-08-31"}, "sections": [
     {"id": "scoreboard", "title": "Scoreboard", "status": "ok", "data": {
@@ -210,5 +210,24 @@ dump("detail-win_loss.loss_outcome_deals.json", {"items": [
 dump("detail-win_loss.verbatims.json", {"items": [{"quote": "We needed dbt Cloud on day one.", "outcome": "lost"}], "more_available": False})
 for d in ["win_loss.answers", "win_loss.pricing_deals", "win_loss.product_deals", "competitive_intelligence.pricing_deals", "positioning.ai_answer", "market_research.signals"]:
     dump(f"detail-{d}.json", {"items": [], "more_available": False, "note": "No rows recorded for this drill-down in the window."})
+
+# The one item in the inbox is a messaging draft. A mock cannot branch on a missing `source`, so this read carries
+# the draft and the published text together.
+dump("document-doc-mess.json", {
+    "document": {"asset_id": "doc-mess", "kind": "messaging", "name": "Messaging", "source": "draft", "draft": "drf-5c1e", "based_on_version": 3,
+        "content": "# Messaging\n\n## Core message\nCatch broken data before your stakeholders do.\n\n## Pillars\n1. Lineage you can act on: from a broken column to every dashboard it reaches.\n2. Alerts that respect your time: anomaly detection tuned per table.\n3. Works with your whole dbt setup, dbt Cloud included.\n"},
+    "published": {"version": 3, "content": "# Messaging\n\n## Core message\nCatch broken data before your stakeholders do.\n\n## Pillars\n1. Lineage you can act on: from a broken column to every dashboard it reaches.\n2. Alerts that respect your time: anomaly detection tuned per table.\n3. Pricing that scales by tables you choose to monitor.\n"},
+})
+# read_document answers by asset_id: every other listed document gets its own file.
+for asset_id, name in [("doc-icp", "icp"), ("doc-posi", "positioning"), ("doc-prod", "product_brief")]:
+    with open(os.path.join(FX, f"strategy-{name}.json")) as f:
+        dump(f"document-{asset_id}.json", json.load(f))
+dump("document-bc-acme1.json", {"document": {"asset_id": "bc-acme1", "kind": "competitor_battlecard", "name": "Acme Monitor battlecard", "content": ACME["competitor"]["battlecard"]}})
+dump("inbox.json", {"items": [
+    {"id": "tsk-41b7", "kind": "task", "title": "Messaging draft ready for review", "agent": "Messaging", "priority": "high", "reason": "The agent changed one pillar", "count": 1, "needs_app": False,
+        "actions": [{"label": "Read the draft", "tool": "read_document", "arguments": {"asset_id": "doc-mess", "source": "draft"}}]},
+], "has_more": False, "next_offset": None, "total": 1})
+dump("proof.json", {"proof": [], "total": 0, "next_cursor": None, "note": "No testimonial is cleared for this channel."})
+dump("search.json", {"groups": [], "searched": ["records", "documents"], "not_searchable": [], "restricted": [], "note": "No match."})
 
 print("ok", len(os.listdir(FX)))

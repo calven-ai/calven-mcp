@@ -1,0 +1,27 @@
+{
+ "items": [
+  {
+   "id": "tsk-41b7",
+   "kind": "task",
+   "title": "Messaging draft ready for review",
+   "agent": "Messaging",
+   "priority": "high",
+   "reason": "The agent changed one pillar",
+   "count": 1,
+   "needs_app": false,
+   "actions": [
+    {
+     "label": "Read the draft",
+     "tool": "read_document",
+     "arguments": {
+      "asset_id": "doc-mess",
+      "source": "draft"
+     }
+    }
+   ]
+  }
+ ],
+ "has_more": false,
+ "next_offset": null,
+ "total": 1
+}

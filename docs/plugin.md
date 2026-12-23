@@ -35,6 +35,7 @@ The installed Claude bundle contains Markdown, JSON, a text license and one PNG.
 | `skills/win-loss-review/` | Skill | Live monthly or quarterly win/loss dashboard (`/calven:win-loss-review [period]`) |
 | `skills/market-research/` | Skill | Market briefing: trends, opportunities, verticals and signals |
 | `skills/product-intelligence/` | Skill | Product changes and the published assets they left stale |
+| `skills/inbox-review/` | Skill | Drafts, records and questions waiting for the user, resolved on their decision |
 | `skills/gtm-overview/` | Skill | Sourced summary of strategy and evidence |
 | `skills/start/` | Skill, typed only | Connection check and first prompts (`/calven:start`) |
 | `agents/gtm-researcher.md` | Subagent | Read-only evidence gathering across several Calven sources |
@@ -57,13 +58,13 @@ The plugin adds workflow instructions. It does not change authentication, permis
 
 The Agent Plugins package standardizes skills and the MCP connection only. Clients that implement it can import the root package; the subagent, the Cursor rule, typed-only invocation and how a skill is invoked depend on the client, and the client-specific manifests stay available. Agent Plugins requires the root `mcp.json` name and its portable transport vocabulary. Cursor reads `.mcp.json`; the Claude bundle embeds that same connection in its manifest. All three point at the same endpoint, and `npm run validate --prefix scripts` fails if they drift, if the manifests disagree on name or version, or if a listed icon is missing. CI also runs `claude plugin validate --strict`.
 
-`.claude-plugin/plugin.json` carries the fields Anthropic's directory reads for the listing: `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl` and `termsOfServiceUrl`.
+`.claude-plugin/plugin.json` carries the fields Anthropic's directory reads for the listing: `icon` (the build copies `assets/icon.png` to `.claude-plugin/icon.png` in the bundle, the one path the directory reads), `documentationUrl`, `supportUrl`, `privacyPolicyUrl` and `termsOfServiceUrl`.
 
 ## Evals
 
-`evals/` holds plugin eval cases for `claude plugin eval`. They run against a mocked Calven server with a fictional workspace (`evals/mocks/calven/`), so they need no Calven account and contain no customer data. `evals/mocks/calven/_tools.json` carries the production tool descriptions and schemas as served on 2026-10-17. It predates the write tools, so the evals do not cover them.
+`evals/` holds plugin eval cases for `claude plugin eval`. They run against a mocked Calven server with a fictional workspace (`evals/mocks/calven/`), so they need no Calven account and contain no customer data. `evals/mocks/calven/_tools.json` carries the production tool descriptions and schemas as served on 2026-10-17, plus the inbox, search, customer-proof and draft tools as served on 2026-12-23. The other write tools and the web research runs are not mocked, so the evals do not cover them.
 
-Each case is a request a user would type, plus graders: an LLM rubric on the answer, and checks on which tools and skills ran. The cases cover the happy path for each workflow, an account the CRM does not hold (the answer must say so and invent nothing), a drafting request that must not trigger any workflow, the asynchronous persona review, and the researcher subagent reading Calven with its tool allowlist. `evals/routing/` checks skill selection: three phrasings for each of four skills that sit close together (deal prep, battlecard, quality review, persona review), one or two phrasings for each newer skill, each of which must load that skill and no other, plus four unrelated requests that must load none.
+Each case is a request a user would type, plus graders: an LLM rubric on the answer, and checks on which tools and skills ran. The cases cover the happy path for each workflow, an account the CRM does not hold (the answer must say so and invent nothing), a drafting request that must not trigger any workflow, the asynchronous persona review, an inbox review that must not publish a draft the user has not decided on, and the researcher subagent reading Calven with its tool allowlist. `evals/routing/` checks skill selection: three phrasings for each of four skills that sit close together (deal prep, battlecard, quality review, persona review), one or two phrasings for each newer skill, each of which must load that skill and no other, plus four unrelated requests that must load none.
 
 ```sh
 claude plugin eval . --judge-model sonnet
