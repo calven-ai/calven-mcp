@@ -29,9 +29,13 @@ Remove any connection to the old `app.calven.ai/api/mcp` endpoint, or one that u
 
 The user's workspace role, product scope, database settings, or connected data may limit what you can see. Start with `get_workspace_overview`, then use `list_products` before making a product-scoped request.
 
-## A review does not return findings immediately
+## A change is refused
 
-`review_against_personas` is asynchronous. It returns a task ID. Poll `get_task` while the status is `working`. `input_required` means the task is waiting on someone in the Calven app.
+Write tools follow your Calven role. The refusal says who can make the change; see [who can write](tool-catalog.md#who-can-write). A `conflict` means someone changed the record or section after it was read: read it again, then decide.
+
+## A review or research question does not return an answer immediately
+
+`review_against_personas`, `ask_the_market`, `ask_about_competitor` and `upload_transcript` are asynchronous. Each returns a task ID. Poll `get_task` while the status is `working`. `input_required` means the task is waiting on someone in the Calven app.
 
 ## What to include in a public issue
 

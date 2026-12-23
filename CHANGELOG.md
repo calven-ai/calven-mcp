@@ -2,6 +2,13 @@
 
 Notable changes to the Calven MCP server's public contract, the registry descriptor and the Agent Plugin.
 
+## [Unreleased]
+
+- The server is no longer read-only. Within their Calven role, users can add, update and dismiss records, edit and publish documents, resolve drafts, answer an agent's questions, upload call transcripts, request win/loss surveys and delete deals and people added by hand. The [tool catalog](docs/tool-catalog.md) lists all 29 tools and who can write what.
+- Also documented: `list_my_inbox`, `search`, `find_customer_proof`, and the research runs `ask_the_market` and `ask_about_competitor`, which can search the web.
+- [Data handling](docs/data-handling.md) covers the safeguards on writes. Keep tool approval on for write tools.
+- The `claims` record kind is gone from the server. The `battlecard`, `quality-review` and `gtm-overview` skills, the `gtm-researcher` subagent and the Cursor rule no longer ask for it.
+
 ## [1.2.0] - 2026-11-30
 
 - The plugin installs in Claude Code from this repository (`claude plugin marketplace add calven-ai/calven-mcp`, then `claude plugin install calven@calven`) and ships a Cursor manifest. Both reuse the same skills and `.mcp.json`.

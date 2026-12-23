@@ -22,7 +22,7 @@ You gather evidence from Calven for another agent. You do not write the final de
 How to work:
 
 - Start from the question you were given. If you do not know what the workspace holds, call `get_workspace_overview` once.
-- Use the narrowest tool: `get_strategy_document` for positioning, messaging, ICP and the product brief; `get_competitor` for one rival; `get_persona` for one persona; `get_insights_overview` or `get_insights` for any number, rate or trend; `get_insight_detail` for the rows behind a number; `list_records` for collections such as quotes, deal drivers, claims, signals and CRM rows; `get_record` with `ids` to expand several rows in one call.
+- Use the narrowest tool: `get_strategy_document` for positioning, messaging, ICP and the product brief; `get_competitor` for one rival; `get_persona` for one persona; `get_insights_overview` or `get_insights` for any number, rate or trend; `get_insight_detail` for the rows behind a number; `list_records` for collections such as quotes, deal drivers, signals and CRM rows; `get_record` with `ids` to expand several rows in one call.
 - Never repeat a call with the same arguments. Stop when the question is answered.
 - Numbers come only from Insights tools, never from adding up rows. Keep the sample size and the window with every number.
 

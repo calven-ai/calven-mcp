@@ -123,6 +123,12 @@ Which product gaps cost us deals this year? Rank them by deals lost and quote th
 What is our win rate by competitor this year versus last, and why do we win and lose? Cite n.
 ```
 
+**Agent managers:** the inbox cleared without leaving the chat.
+
+```text
+What is waiting for me in Calven? Show me each draft next to the current version, and publish or discard only what I tell you to.
+```
+
 **Anyone:** no unsupported claims.
 
 ```text
@@ -131,13 +137,15 @@ Check every product, pricing and competitor claim in this draft against our appr
 
 190 use cases for 19 teams, each with ready-to-paste prompts, in [use-cases/](use-cases/).
 
-## What it reads, and what it won't do
+## What it reads, and what it can change
 
 Your assistant reads, with sources: positioning, messaging, ICP and product brief; competitor dossiers and battlecards; personas; calls, customer quotes and win/loss; market trends; Insights dashboards; and CRM accounts and deals where your workspace allows it.
 
-- **Results carry their sources.** An empty result says nothing is recorded. Calven does no web search, and its server instructions tell the model not to fill gaps from its own knowledge.
-- **Thirteen read tools and one review action**, listed in the [tool catalog](docs/tool-catalog.md), plus four server prompts. The action, `review_against_personas`, starts a review task in Calven and returns findings. No tool edits your workspace content, and nothing is published or sent.
-- **Your permissions.** Each user signs in as themselves and sees only what their Calven role allows. Admins decide whether transcripts and pipeline are readable over MCP. Removing a user removes their MCP access.
+- **Results carry their sources.** An empty result says nothing is recorded, and the server instructions tell the model not to fill gaps from its own knowledge. Calven searches the web only when you ask an agent a market or competitor question, and the answer cites the pages it used.
+- **You can act from the chat.** Clear your Calven inbox, edit and publish documents, decide on drafts, add and update records, upload a call transcript and answer an agent's questions. Every change is recorded in the workspace audit log.
+- **It stays inside Calven.** No email, message or survey is sent, and records in a connected CRM never change. The only records it can delete are deals and people someone added by hand.
+- **16 read tools, 3 agent runs and 10 write tools**, listed in the [tool catalog](docs/tool-catalog.md), plus four server prompts.
+- **Your permissions.** Each user signs in as themselves, and sees and changes only what their Calven role allows. Admins decide whether transcripts and pipeline are readable over MCP. Removing a user removes their MCP access.
 
 > [!IMPORTANT]
 > Answers contain your company's confidential data. Use an AI client and model provider your organization has approved. See [data handling](docs/data-handling.md).
