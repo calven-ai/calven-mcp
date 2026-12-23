@@ -16,15 +16,17 @@ Find what customers actually said about the topic and hand it over ready to use,
 4. For proof from deals, call `list_records` with kind `deal_drivers` and the same keyword.
 5. Read a full conversation with `get_record` only when a quote needs its context to be used fairly.
 6. If the user named a persona, call `get_persona` once and keep quotes from people in that role first.
+7. If the evidence will leave the company or go to a prospect, call `find_customer_proof` with the matching `channel` (`sales`, `website`, `social`, `press`, `paid_ads`, `analyst_awards` or `case_studies`). It returns only testimonials cleared for that channel, each with the credit line the customer agreed to. If the channel is unclear, ask.
 
 ## Output
 
 1. One line: how much evidence exists for the topic, and its balance (for example, "7 quotes, 5 positive, 2 negative; theme mentioned 9 times").
 2. **Best quotes**: up to five, verbatim, each with the speaker's role and company as Calven records them, deal outcome, date and record id.
-3. **Themes**: the recurring themes with their mention counts.
-4. **Proof points**: deal drivers or outcomes that back the topic, with their source.
-5. **Counter-evidence**: what customers said against it. Do not hide it.
-6. **Gaps and permissions**: what is missing for the stated use. Remind the user that naming a customer publicly needs that customer's approval.
+3. **Cleared for use**: testimonials from `find_customer_proof` for the named channel, each with its credit line exactly as returned and its consent expiry date if there is one. Keep them apart from the quotes above, which are evidence and not cleared for publication.
+4. **Themes**: the recurring themes with their mention counts.
+5. **Proof points**: deal drivers or outcomes that back the topic, with their source.
+6. **Counter-evidence**: what customers said against it. Do not hide it.
+7. **Gaps and permissions**: what is missing for the stated use. A quote that `find_customer_proof` did not return for the channel needs the customer's approval before it is used there.
 
 Never paraphrase inside quotation marks, merge two quotes or invent a speaker. If nothing matches, say no customer evidence on this topic is recorded in Calven.
 

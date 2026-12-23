@@ -14,7 +14,7 @@ Write the asset from what the company approved in Calven, then test it before ha
 2. Read `get_strategy_document` with `messaging` for the approved value propositions, proof and wording for this persona and stage.
 3. Read `get_strategy_document` with `positioning` for category and differentiation, and `product_brief` for every capability, integration and pricing fact the draft might state.
 4. Call `get_persona` for the target persona: their pains, the words they use and their objections.
-5. If the asset needs customer proof, call `list_records` with kind `quotes` and use a quote verbatim only.
+5. If the asset needs customer proof, call `find_customer_proof` with the `channel` the asset is for. Use a testimonial verbatim, with the credit line it returns. If none is cleared for that channel, leave the proof out and say so under Gaps; quotes from `list_records` show how customers talk but are not cleared for publication.
 
 ## Write
 

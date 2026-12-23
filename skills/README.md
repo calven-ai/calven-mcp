@@ -15,6 +15,7 @@ These skills add product marketing and sales workflows to the hosted Calven MCP 
 | `win-loss-review` | A live monthly or quarterly win/loss dashboard with sample sizes and windows |
 | `market-research` | A sourced market briefing: trends, opportunities, growing verticals and the latest signals |
 | `product-intelligence` | What changed in the product and which published assets it left stale |
+| `inbox-review` | Agent work waiting for the user, reviewed item by item and resolved on their decision |
 | `gtm-overview` | A sourced summary of strategy and evidence |
 | `start` | Connection check and first prompts from the workspace; runs only when typed |
 

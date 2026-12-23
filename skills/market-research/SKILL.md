@@ -16,6 +16,8 @@ If no period is given, use the last 12 months. If a product is named, pass it as
 4. For the newest signals behind a trend or topic, call `get_insight_detail` with `market_research.signals` for the same window.
 5. If a source is empty, say which one and leave that part out. Never fill a trend, a vertical or a number from general knowledge.
 
+6. If the user's question is still open after these reads, name the gap and offer to run `ask_the_market`. It starts a research run that can search the web and takes minutes. Start it only when the user asks for it or accepts, then wait `poll_after_seconds` and call `get_task` until the status is not `working`. Mark what it returns as web research, with its citations and confidence.
+
 If your client supports subagents (Claude Code, Cowork), hand steps 1 to 4 to the `gtm-researcher` subagent with the topic and period, and build the briefing from the evidence pack it returns. Otherwise make the calls yourself.
 
 ## Output

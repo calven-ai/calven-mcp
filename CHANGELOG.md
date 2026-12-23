@@ -9,6 +9,14 @@ Notable changes to the Calven MCP server's public contract, the registry descrip
 - [Data handling](docs/data-handling.md) covers the safeguards on writes. Keep tool approval on for write tools.
 - The `claims` record kind is gone from the server. The `battlecard`, `quality-review` and `gtm-overview` skills, the `gtm-researcher` subagent and the Cursor rule no longer ask for it.
 
+### Plugin 1.3.0
+
+- New skill `inbox-review`: goes through the agent work waiting for you, shows what each item would change, and publishes, edits or discards only what you decide.
+- `customer-evidence` and `on-message-draft` take testimonials from `find_customer_proof`, so a quote meant for publication is cleared for its channel and carries the agreed credit line.
+- `battlecard` and `market-research` offer a web research run (`ask_about_competitor`, `ask_the_market`) when Calven holds no answer, and start it only when you agree.
+- `gtm-overview`, the `gtm-researcher` subagent and the Cursor rule use `search`. The subagent also reads `find_customer_proof`; it stays read-only.
+- The Claude bundle ships its icon at `.claude-plugin/icon.png`, where the directory looks for it.
+
 ## [1.2.0] - 2026-11-30
 
 - The plugin installs in Claude Code from this repository (`claude plugin marketplace add calven-ai/calven-mcp`, then `claude plugin install calven@calven`) and ships a Cursor manifest. Both reuse the same skills and `.mcp.json`.

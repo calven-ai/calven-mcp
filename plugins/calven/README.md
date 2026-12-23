@@ -16,7 +16,7 @@ You need a Calven workspace ([14-day trial, no card](https://app.calven.ai/sign-
 
 ## Workflows
 
-The Calven plugin bundles the server connection with thirteen workflow skills and a research subagent. Install it in Claude Code:
+The Calven plugin bundles the server connection with fourteen workflow skills and a research subagent. Install it in Claude Code:
 
 ```sh
 claude plugin marketplace add calven-ai/calven-mcp
@@ -38,6 +38,7 @@ Then run `/calven:start` to check the connection and get three first prompts bui
 | Skill | `/calven:win-loss-review` | A live win/loss dashboard for a month or quarter, every rate with its sample size |
 | Skill | `/calven:market-research` | A sourced market briefing: trends, opportunities, growing verticals and the latest signals |
 | Skill | `/calven:product-intelligence` | What changed in your product and which published assets now contradict it |
+| Skill | `/calven:inbox-review` | The drafts, records and questions waiting for you, each shown with what would change, then published or discarded as you decide |
 | Skill | `/calven:gtm-overview` | A sourced summary of your positioning, messaging, ICP and evidence |
 | Skill | `/calven:start` | Connection check and what your workspace can answer (runs only when you type it) |
 | Subagent | `gtm-researcher` | Gathers evidence from several Calven sources and keeps large results out of your conversation |

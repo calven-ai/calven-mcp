@@ -1,1 +1,1 @@
-{{file:fixtures/document.json}}
+{{file:fixtures/document-{input.asset_id}.json}}

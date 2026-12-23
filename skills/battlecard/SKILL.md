@@ -14,7 +14,8 @@ Ground the analysis in the connected Calven workspace. Separate documented evide
    - `deal_drivers` for reasons real deals were won or lost;
    - `quotes` for customer language.
 4. Use `get_record` only to expand a returned record that matters to the conclusion.
-5. Preserve dates and source references. Prefer current evidence when two sources conflict, and name the conflict.
+5. If a question that matters is still open after these reads, such as current pricing, name the gap and offer to run `ask_about_competitor`. It starts a research run that can search the web and takes minutes. Start it only when the user asks for it or accepts, then wait `poll_after_seconds` and call `get_task` until the status is not `working`. Mark what it returns as web research, with its citations and confidence, apart from the evidence recorded in Calven.
+6. Preserve dates and source references. Prefer current evidence when two sources conflict, and name the conflict.
 
 Structure the battlecard as:
 
