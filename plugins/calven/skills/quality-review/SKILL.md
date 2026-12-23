@@ -16,7 +16,6 @@ Review an asset against what the company approved in Calven, so nothing ships th
    - category, audience and differentiation: `get_strategy_document` with `positioning`;
    - approved message, pillars, proof and wording: `get_strategy_document` with `messaging`;
    - a named competitor: `get_competitor`, which carries the battlecard; read the dossier with `read_document` only for a pricing or feature comparison;
-   - claims already flagged in published material: `list_records` with kind `claims`;
    - recent product changes that could make the asset stale: `list_records` with kind `product_changes`, newest first;
    - if the asset is a published document Calven tracks, its drift findings: `list_records` with kind `product_drift_findings` and `q` set to the asset name.
 3. If your client supports subagents (Claude Code, Cowork), hand these reads to the `gtm-researcher` subagent with the asset and the list of sources, and work from the evidence pack it returns. Otherwise read them yourself.

@@ -10,7 +10,7 @@ Build the overview from Calven evidence. Do not fill gaps from model memory.
 1. Call `get_workspace_overview` first. Use it to identify products, available strategy documents, and populated record kinds.
 2. If the request concerns a product and the name is unclear, call `list_products`. Use the exact product name for later scope.
 3. Read only the strategy documents needed for the request with `get_strategy_document`.
-4. Use `list_records` for supporting evidence such as customer themes and quotes, deal drivers, market trends, analyst findings, product changes, or claims. Read an individual row with `get_record` only when the overview needs its full detail.
+4. Use `list_records` for supporting evidence such as customer themes and quotes, deal drivers, market trends, analyst findings, or product changes. Read an individual row with `get_record` only when the overview needs its full detail.
 5. Keep company-wide evidence separate from product-scoped evidence.
 
 Return:

@@ -12,8 +12,7 @@ Ground the analysis in the connected Calven workspace. Separate documented evide
 3. Use `list_records` for additional evidence when needed:
    - `competitive_signals` for dated moves by the competitor;
    - `deal_drivers` for reasons real deals were won or lost;
-   - `quotes` for customer language;
-   - `claims` for assertions made in the company's own published material.
+   - `quotes` for customer language.
 4. Use `get_record` only to expand a returned record that matters to the conclusion.
 5. Preserve dates and source references. Prefer current evidence when two sources conflict, and name the conflict.
 

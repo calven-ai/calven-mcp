@@ -14,7 +14,7 @@ Check each account against the ICP the company approved in Calven. Every verdict
 2. Read the ICP with `get_strategy_document` and `icp`. If the user names a product, pass it as `product`. If no ICP is published, say so and stop: there is nothing approved to check against.
 3. List the ICP's criteria before checking anyone: firmographics (industry, size, region, funding stage, revenue), required team or tech, buying triggers and any exclusions. Mark which are must-haves and which strengthen fit, as the document states them.
 4. Look up each account in our CRM with `list_records` kind `crm_accounts` and `q` set to the name or domain. A match carries Calven's `icp_fit_tier` and the account's recorded industry, size, region and funding stage.
-5. For an account not in our CRM, use only facts the user gave. If this client has web search, look up the missing criteria and cite each fact's source. Calven itself does no web search.
+5. For an account not in our CRM, use only facts the user gave. If this client has web search, look up the missing criteria and cite each fact's source. Calven's read tools do no web search.
 6. Optional, once: `get_insights` with `dashboard: "icp"` and section `win_predictors`, to note which criteria actually predict a win. Use it to order the shortlist, never to change a verdict.
 
 ## Verdicts

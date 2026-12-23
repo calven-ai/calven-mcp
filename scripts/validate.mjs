@@ -11,6 +11,7 @@ const ENDPOINT = 'https://api.calven.ai/mcp';
 const EXPECTED_TOOLS = [
   'get_workspace_overview',
   'list_products',
+  'search',
   'get_strategy_document',
   'list_documents',
   'read_document',
@@ -18,14 +19,42 @@ const EXPECTED_TOOLS = [
   'get_record',
   'get_competitor',
   'get_persona',
+  'find_customer_proof',
   'get_insights',
   'get_insights_overview',
   'get_insight_detail',
   'review_against_personas',
+  'ask_the_market',
+  'ask_about_competitor',
   'get_task',
+  'create_records',
+  'update_records',
+  'dismiss_records',
+  'delete_records',
+  'update_document',
+  'update_document_draft',
+  'resolve_document_draft',
+  'answer_questions',
+  'upload_transcript',
+  'request_win_loss_survey',
+  'list_my_inbox',
 ];
-// Tools that are not read-only. Prose such as "Thirteen read tools and one action" must agree with this split.
-const ACTION_TOOLS = ['review_against_personas'];
+// Tools that are not read-only: agent runs and writes. Prose such as "16 read tools" must agree with this split.
+const ACTION_TOOLS = [
+  'review_against_personas',
+  'ask_the_market',
+  'ask_about_competitor',
+  'create_records',
+  'update_records',
+  'dismiss_records',
+  'delete_records',
+  'update_document',
+  'update_document_draft',
+  'resolve_document_draft',
+  'answer_questions',
+  'upload_transcript',
+  'request_win_loss_survey',
+];
 const READ_TOOL_COUNT = EXPECTED_TOOLS.length - ACTION_TOOLS.length;
 
 // Endpoint-looking URLs (any *.calven.ai host other than the website, with an `mcp` path segment)
@@ -179,7 +208,7 @@ async function validatePluginComponents() {
         if (dir === 'agents') {
           check(meta?.name === path.basename(relative, extension), `${relative}: name must match the file name`);
           // A plugin agent's tools must be an explicit allowlist of catalog tools; without one it inherits every
-          // tool in the session, including the review action and other connected servers.
+          // tool in the session, including the write tools and other connected servers.
           const tools = Array.isArray(meta?.tools) ? meta.tools : [];
           check(tools.length > 0, `${relative}: tools must be an explicit allowlist`);
           for (const tool of tools) {
