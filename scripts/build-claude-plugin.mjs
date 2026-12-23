@@ -52,7 +52,9 @@ expected.set('LICENSE', await source('LICENSE'));
 expected.set('assets/icon.png', await source('assets/icon.png'));
 
 const readme = (await source('README.md')).toString('utf8');
-const dataHandling = (await source('docs/data-handling.md')).toString('utf8');
+// Links to sibling docs become repository-root paths, which publicLinks() turns into GitHub URLs.
+const dataHandling = (await source('docs/data-handling.md')).toString('utf8')
+  .replace(/\]\(([\w-]+\.md(?:#[^)]*)?)\)/g, '](docs/$1)');
 const intro = readme.match(/^Calven is the AI product marketing platform\.[^\n]+/m)?.[0];
 if (!intro) throw new Error('README source is missing the Calven introduction');
 const connection = section(readme, 'Connect').split('<details>')[0].trim();

@@ -49,7 +49,7 @@ Skills load on their own when a request matches, except `start`, which runs only
 - Requests are bound to a Calven user and workspace.
 - Workspace role and capability checks apply to every tool.
 - Product scope and database access settings can narrow returned data.
-- Write tools check who manages the agent or owns the product behind each record or document. See [who can write](tool-catalog.md#who-can-write).
+- Write tools check who manages the agent or owns the product behind each record or document. See [who can write](https://github.com/calven-ai/calven-mcp/blob/main/docs/tool-catalog.md#who-can-write).
 - Removing a user's workspace access also removes the authority used by their MCP connection.
 
 Depending on the workspace and the user's permissions, tools can return strategy documents, competitor intelligence, buyer personas, customer conversations and quotes, market research, product changes, and permitted CRM records.
