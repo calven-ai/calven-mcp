@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "calven",
-  "description": "Calven for Claude Code: approved GTM and product marketing context, with sources, in your AI tool.",
+  "description": "Calven for Claude Code: your product marketing brain, with sources, in your AI tool.",
   "owner": {
     "name": "Calven",
     "email": "support@calven.ai",
@@ -12,7 +12,7 @@
       "name": "calven",
       "displayName": "Calven",
       "source": "./plugins/calven",
-      "description": "Approved GTM context from Calven, the AI product marketing platform: positioning, messaging, ICP, personas, competitive intel and win/loss, with sources. Plus battlecards, deal prep and copy reviews.",
+      "description": "Your product marketing brain from Calven, the AI product marketing platform: positioning, messaging, ICP and win/loss, with sources. Plus battlecards, deal prep, quality reviews and dashboards.",
       "category": "marketing",
       "tags": [
         "gtm",
