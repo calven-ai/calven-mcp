@@ -4,6 +4,7 @@ Notable changes to the Calven MCP server's public contract, the registry descrip
 
 ## [Unreleased]
 
+- Listings lead with the product marketing brain: the registry description (`server.json`, now 1.3.0 for the next publish), the plugin and marketplace descriptions, the ChatGPT short and long descriptions, and the README hero and introduction.
 - The server is no longer read-only. Within their Calven role, users can add, update and dismiss records, edit and publish documents, resolve drafts, answer an agent's questions, upload call transcripts, request win/loss surveys and delete deals and people added by hand. The [tool catalog](docs/tool-catalog.md) lists all 29 tools and who can write what.
 - Also documented: `list_my_inbox`, `search`, `find_customer_proof`, and the research runs `ask_the_market` and `ask_about_competitor`, which can search the web.
 - [Data handling](docs/data-handling.md) covers the safeguards on writes. Keep tool approval on for write tools.

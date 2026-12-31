@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.calven/mcp",
   "title": "Calven",
-  "description": "Approved GTM context for AI tools: ICP, positioning, messaging and competitive intel, with sources.",
-  "version": "1.2.0",
+  "description": "Your product marketing brain in Claude, ChatGPT and any MCP client, sourced and current.",
+  "version": "1.3.0",
   "websiteUrl": "https://calven.ai/mcp",
   "icons": [
     {

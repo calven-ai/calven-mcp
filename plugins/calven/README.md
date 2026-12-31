@@ -2,7 +2,7 @@
 
 # Calven
 
-Calven is the AI product marketing platform. Its nine agents keep one GTM source of truth on your market, buyers, positioning and messaging. Calven MCP puts it inside Claude, ChatGPT, Codex, Cursor, Copilot and other MCP clients that sign in with OAuth (see [client support](https://github.com/calven-ai/calven-mcp/blob/main/docs/client-support.md)), so sales, marketing, product and leadership work from the same answers your team approved. The plugin adds workflows for battlecards, deal prep, quality reviews, on-message drafts, customer evidence, ICP checks, market research, product intelligence, and live win/loss and ICP pipeline dashboards.
+Calven is an AI product marketing platform that gives your team one product marketing brain: your market, competitors, buyers, positioning and messaging, researched and sourced. Nine agents keep it current. Calven MCP puts the brain inside Claude, ChatGPT, Codex, Cursor, Copilot and other MCP clients that sign in with OAuth (see [client support](https://github.com/calven-ai/calven-mcp/blob/main/docs/client-support.md)), so sales, marketing, product and leadership work from the same answers your team approved. The plugin adds workflows for battlecards, deal prep, quality reviews, on-message drafts, customer evidence, ICP checks, market research, product intelligence, and live win/loss and ICP pipeline dashboards.
 
 ## Connect
 
